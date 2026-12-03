@@ -14,11 +14,23 @@ for (const archivo of ['./fase2.css', './fase3.css', './fase4.css', './fase5.css
   document.head.append(css);
 }
 
+/** Lee un JSON de data/ pidiendo al navegador que revalide la caché (GitHub Pages cachea unos minutos). */
+const leerJson = (base, f) => fetch(`${base}/data/${f}.json`, { cache: 'no-cache' })
+  .then((r) => { if (!r.ok) throw new Error(`${f} (${r.status})`); return r.json(); });
+
+/** Recarga config.json sin caché y avisa en consola si no se puede leer. */
+async function recargarConfig(base, datos) {
+  try {
+    datos.config = await leerJson(base, 'config');
+  } catch (e) {
+    console.warn('No se pudo leer data/config.json:', e.message);
+  }
+}
+
 /** Añade las recetas, ingredientes y precios de los archivos *-extra.json (recetas de dominio público, etc.). */
 async function cargarExtras(base, datos) {
   try {
-    const leer = (f) => fetch(`${base}/data/${f}.json`).then((r) => { if (!r.ok) throw new Error(f); return r.json(); });
-    const [ing, pr, rec] = await Promise.all([leer('ingredientes-extra'), leer('prices-extra'), leer('recipes-extra')]);
+    const [ing, pr, rec] = await Promise.all([leerJson(base, 'ingredientes-extra'), leerJson(base, 'prices-extra'), leerJson(base, 'recipes-extra')]);
     ing.forEach((i) => datos.ingredientes.set(i.id, i));
     Object.assign(datos.precios, pr.precios || {});
     datos.recetasBase.push(...rec.map((r) => completarReceta(r, datos.ingredientes, datos.precios)));
@@ -30,6 +42,7 @@ async function cargarExtras(base, datos) {
 try {
   const base = new URL('..', import.meta.url).href.replace(/\/$/, '');
   const datos = await cargarDatos(base);
+  await recargarConfig(base, datos);
   await cargarExtras(base, datos);
   iniciarRecetas(document.getElementById('panel-recetas'), datos);
   iniciarMenu(document.getElementById('panel-menu'), datos);
