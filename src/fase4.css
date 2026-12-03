@@ -1,0 +1,25 @@
+.export-bar { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin: 1rem 0; padding: .6rem; background: var(--card); border: 1px solid var(--borde); border-radius: 12px; }
+#panel-menu[hidden] + .export-bar, #panel-compra[hidden] + .export-bar { display: none; }
+.export-titulo { font-weight: 600; }
+.export-bar button, .copia button, .boton-archivo { font: inherit; padding: .4rem .8rem; border: 1px solid var(--borde); border-radius: 8px; background: var(--card); color: var(--fg); cursor: pointer; }
+.boton-archivo:focus-within { outline: 3px solid var(--acento); outline-offset: 2px; }
+.copia { background: var(--card); border: 1px solid var(--borde); border-radius: 12px; padding: .8rem; margin-top: 1.5rem; }
+.copia h3 { margin: 0 0 .3rem; }
+
+/* Vista de impresión limpia: solo el panel elegido, en blanco y negro */
+@media print {
+  html, html[data-tema="oscuro"] { --bg: #fff; --fg: #000; --card: #fff; --borde: #999; --muted: #333; --acento: #000; --acento-fg: #fff; }
+  body { font-size: 11pt; background: #fff; color: #000; }
+  .cabecera, nav, .pie, .export-bar, .saltar, .acc, .barra-acciones, .leyenda, .aviso, #form-perfil, #resultado, .copia, dialog { display: none !important; }
+  body.imprimir-menu main > section:not(#panel-menu), body.imprimir-compra main > section:not(#panel-compra) { display: none !important; }
+  body.imprimir-menu #panel-menu, body.imprimir-compra #panel-compra { display: block !important; }
+  body.imprimir-menu #panel-menu::before { content: "MenúSemanal — Menú semanal"; display: block; font-size: 16pt; font-weight: 700; margin-bottom: .5rem; }
+  body.imprimir-compra #panel-compra::before { content: "MenúSemanal — Lista de la compra"; display: block; font-size: 16pt; font-weight: 700; margin-bottom: .5rem; }
+  body.imprimir-menu #panel-menu::after, body.imprimir-compra #panel-compra::after { content: "Herramienta orientativa: no sustituye el consejo de un dietista-nutricionista."; display: block; margin-top: 1rem; font-size: 9pt; }
+  .semana { grid-template-columns: repeat(2, 1fr) !important; gap: .5rem; }
+  .dia, .comida, .seccion-compra { break-inside: avoid; }
+  .foto { display: none !important; }
+  .comida { border: 0; border-bottom: 1px solid #ccc; border-radius: 0; padding: .2rem 0; }
+  ul.compra li { padding: .2rem .4rem; }
+  .resumen-compra { border: 0; padding: 0; }
+}
