@@ -1,10 +1,11 @@
-/** fase2.js — Arranque de las pestañas Menú, Recetas y Lista de la compra, exportación, Cooklang y estilos. */
+/** fase2.js — Arranque de las pestañas Menú, Recetas y Lista de la compra, exportación, Cooklang, IA y estilos. */
 import { cargarDatos, completarReceta } from './recetario.js';
 import { iniciarMenu } from './menuUI.js';
 import { iniciarRecetas } from './recetasUI.js';
 import { iniciarCompra } from './compraUI.js';
 import { iniciarExportacion } from './exportUI.js';
 import { iniciarCooklang } from './cooklangUI.js';
+import { iniciarImportarIA } from './importarIAUI.js';
 
 for (const archivo of ['./fase2.css', './fase3.css', './fase4.css', './fase5.css']) {
   const css = document.createElement('link');
@@ -35,6 +36,7 @@ try {
   iniciarCompra(document.getElementById('panel-compra'), datos);
   iniciarExportacion(datos);
   iniciarCooklang(datos);
+  iniciarImportarIA(datos);
 } catch (e) {
   document.getElementById('panel-menu').innerHTML =
     `<p class="errores" role="alert">No se pudieron cargar las recetas: ${e.message}. Abre la app desde un servidor (no con file://).</p>`;
