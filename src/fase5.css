@@ -1,0 +1,5 @@
+.cooklang-bar { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin: 1rem 0; padding: .6rem; background: var(--card); border: 1px solid var(--borde); border-radius: 12px; }
+#panel-recetas[hidden] + .cooklang-bar { display: none; }
+.cooklang-bar button { font: inherit; padding: .4rem .8rem; border: 1px solid var(--borde); border-radius: 8px; background: var(--card); color: var(--fg); cursor: pointer; }
+dialog input[type="file"] { display: block; margin-top: .25rem; }
+@media print { .cooklang-bar { display: none !important; } }
