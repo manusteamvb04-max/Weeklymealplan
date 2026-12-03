@@ -1,0 +1,12 @@
+MenuSemanal - Actualizacion: recetas de dominio publico + importador Cooklang
+
+Requisito: Fases 1-5 subidas.
+
+Como subirla:
+1. Descomprime este zip.
+2. En GitHub: Add file > Upload files y arrastra las carpetas 'data', 'src' y 'tests' (y README.md) a la raiz del repo.
+   - src/fase2.js y README.md REEMPLAZAN a los actuales.
+   - Nuevos: data/*-extra.json (4 archivos), src/cooklang.js, src/cooklangUI.js, src/fase5.css,
+     tests/cooklang.test.js, tests/recetasExtra.test.js.
+3. No hay que tocar index.html ni package.json.
+4. Mira la pestana Actions: las pruebas deben pasar antes de publicar.
