@@ -1,0 +1,36 @@
+.barra-acciones { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; margin-bottom: .6rem; }
+.barra-acciones button, .filtros button, .acc button, .rejilla-recetas button, dialog button { font: inherit; padding: .45rem .8rem; border: 1px solid var(--borde); border-radius: 8px; background: var(--card); color: var(--fg); cursor: pointer; }
+.barra-acciones .primario, dialog .primario { background: var(--acento); color: var(--acento-fg); border: 0; }
+.inline { display: flex; gap: .4rem; align-items: center; }
+.aviso { min-height: 1.4rem; color: var(--acento); }
+.semana { display: grid; gap: .8rem; grid-template-columns: 1fr; }
+.dia { background: var(--card); border: 1px solid var(--borde); border-radius: 12px; padding: .8rem; }
+.dia h3 { margin: 0 0 .4rem; }
+.dia ul { list-style: none; margin: 0; padding: 0; }
+.comida { display: flex; gap: .6rem; border: 1px dashed var(--borde); border-radius: 8px; padding: .5rem; margin-bottom: .5rem; cursor: grab; }
+.comida .cuerpo { flex: 1; min-width: 0; }
+.slot { font-size: .8rem; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+.enlace { background: none !important; border: 0 !important; padding: 0 !important; font-weight: 600; color: var(--fg) !important; text-align: left; text-decoration: underline; }
+.mini { font-size: .85rem; color: var(--muted); margin: .15rem 0; }
+.acc { display: flex; gap: .4rem; flex-wrap: wrap; margin-top: .3rem; }
+.total { font-size: .9rem; margin: .4rem 0 0; }
+.total.ok { color: var(--acento); } .total.warn { color: var(--error); }
+.foto { display: block; object-fit: cover; border-radius: 10px; background: var(--bg); }
+.foto.ph { display: flex; align-items: center; justify-content: center; border: 1px solid var(--borde); }
+.mini-foto { width: 64px; height: 64px; flex: none; font-size: 1.8rem; }
+.portada { width: 100%; height: 140px; font-size: 3rem; margin-bottom: .5rem; }
+.grande { width: 100%; max-height: 240px; height: 200px; font-size: 4rem; margin-bottom: .6rem; }
+.filtros { display: grid; gap: .6rem; grid-template-columns: 1fr; margin-bottom: .6rem; }
+.rejilla-recetas { display: grid; gap: .8rem; grid-template-columns: 1fr; }
+.receta { background: var(--card); border: 1px solid var(--borde); border-radius: 12px; padding: .8rem; }
+.receta h3 { margin: 0 0 .2rem; font-size: 1.05rem; }
+.etiquetas span { display: inline-block; font-size: .75rem; border: 1px solid var(--borde); border-radius: 999px; padding: 0 .5rem; margin: 0 .3rem .3rem 0; color: var(--muted); }
+.previa { background: var(--bg); border: 1px solid var(--borde); border-radius: 8px; padding: .5rem; margin: .6rem 0 0; }
+dialog { max-width: min(560px, 94vw); max-height: 90vh; overflow: auto; background: var(--card); color: var(--fg); border: 1px solid var(--borde); border-radius: 12px; }
+dialog::backdrop { background: rgba(0,0,0,.5); }
+dialog label { margin-bottom: .6rem; }
+dialog textarea { width: 100%; font: inherit; color: var(--fg); background: var(--bg); border: 1px solid var(--borde); border-radius: 8px; }
+.fila-ing { display: grid; grid-template-columns: 2fr 1fr; gap: .4rem; margin-bottom: .4rem; }
+input[type="search"], input[type="url"] { display: block; width: 100%; margin-top: .25rem; padding: .55rem; font: inherit; color: var(--fg); background: var(--bg); border: 1px solid var(--borde); border-radius: 8px; }
+@media (min-width: 700px) { .semana { grid-template-columns: repeat(2, 1fr); } .rejilla-recetas { grid-template-columns: repeat(2, 1fr); } .filtros { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 1000px) { .semana { grid-template-columns: repeat(3, 1fr); } .rejilla-recetas { grid-template-columns: repeat(3, 1fr); } }
