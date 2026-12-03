@@ -1,0 +1,9 @@
+[
+{"id":"pulpo","nombre":"Pulpo","kcal":82,"p":15,"c":2.2,"g":1,"seccion":"carne_pescado","flags":"marisco"},
+{"id":"chorizo","nombre":"Chorizo","kcal":455,"p":24,"c":2,"g":38,"seccion":"carne_pescado","flags":"carne"},
+{"id":"panceta","nombre":"Panceta (taquitos)","kcal":350,"p":14,"c":0,"g":32,"seccion":"carne_pescado","flags":"carne"},
+{"id":"especias","nombre":"Especias y hierbas (pimentón, comino, orégano)","kcal":280,"p":12,"c":50,"g":10,"seccion":"despensa","flags":""},
+{"id":"harina","nombre":"Harina de trigo","kcal":364,"p":10,"c":76,"g":1,"seccion":"despensa","flags":"gluten"},
+{"id":"azucar","nombre":"Azúcar","kcal":387,"p":0,"c":100,"g":0,"seccion":"despensa","flags":""},
+{"id":"mantequilla","nombre":"Mantequilla","kcal":717,"p":0.9,"c":0.1,"g":81,"seccion":"lacteos_huevos","flags":"lacteo"}
+]
