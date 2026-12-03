@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MenúSemanal · Planificador de menús y lista de la compra</title>
+  <meta name="description" content="Genera tu menú semanal según tus objetivos y obtén la lista de la compra automáticamente.">
+  <link rel="stylesheet" href="src/styles.css">
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+  <header class="cabecera">
+    <h1>🥗 MenúSemanal</h1>
+    <button id="btn-tema" type="button" aria-label="Cambiar entre modo claro y oscuro">🌓</button>
+  </header>
+
+  <nav aria-label="Secciones">
+    <div class="tabs" role="tablist">
+      <button role="tab" id="tab-perfil" aria-controls="panel-perfil" aria-selected="true">Perfil</button>
+      <button role="tab" id="tab-menu" aria-controls="panel-menu" aria-selected="false" tabindex="-1">Menú</button>
+      <button role="tab" id="tab-compra" aria-controls="panel-compra" aria-selected="false" tabindex="-1">Lista de la compra</button>
+      <button role="tab" id="tab-recetas" aria-controls="panel-recetas" aria-selected="false" tabindex="-1">Recetas</button>
+    </div>
+  </nav>
+
+  <main id="contenido">
+    <section id="panel-perfil" role="tabpanel" aria-labelledby="tab-perfil">
+      <form id="form-perfil" novalidate>
+        <fieldset>
+          <legend>Datos personales</legend>
+          <div class="rejilla">
+            <label>Edad (años)<input type="number" name="edad" min="14" max="100" required></label>
+            <label>Sexo
+              <select name="sexo" required>
+                <option value="">Selecciona…</option>
+                <option value="mujer">Mujer</option>
+                <option value="hombre">Hombre</option>
+                <option value="otro">Otro / prefiero no decirlo</option>
+              </select>
+            </label>
+            <label>Peso (kg)<input type="number" name="peso" min="30" max="300" step="0.1" required></label>
+            <label>Altura (cm)<input type="number" name="altura" min="120" max="230" required></label>
+            <label>Nivel de actividad
+              <select name="actividad" required>
+                <option value="sedentario">Sedentario</option>
+                <option value="ligero">Ligero (1-3 días/sem.)</option>
+                <option value="moderado" selected>Moderado (3-5 días/sem.)</option>
+                <option value="alto">Alto (6-7 días/sem.)</option>
+                <option value="muyAlto">Muy alto (trabajo físico + entreno)</option>
+              </select>
+            </label>
+            <label>Objetivo
+              <select name="objetivo" required>
+                <option value="perder">Perder grasa</option>
+                <option value="mantener" selected>Mantener</option>
+                <option value="ganar">Ganar músculo</option>
+              </select>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Preferencias</legend>
+          <div class="rejilla">
+            <label>Dieta
+              <select name="dieta">
+                <option value="omnivora">Omnívora</option>
+                <option value="vegetariana">Vegetariana</option>
+                <option value="vegana">Vegana</option>
+                <option value="singluten">Sin gluten</option>
+                <option value="sinlactosa">Sin lactosa</option>
+              </select>
+            </label>
+            <label>Comidas al día
+              <select name="comidasDia">
+                <option>3</option><option>4</option><option>5</option>
+              </select>
+            </label>
+            <label>Número de personas<input type="number" name="personas" min="1" max="10" value="1"></label>
+            <label>Presupuesto semanal (€)<input type="number" name="presupuesto" min="10" step="5" value="60"></label>
+          </div>
+          <p id="ayuda-alergenos" class="ayuda">Alérgenos a evitar:</p>
+          <div class="checks" role="group" aria-describedby="ayuda-alergenos">
+            <label><input type="checkbox" name="alergenos" value="gluten"> Gluten</label>
+            <label><input type="checkbox" name="alergenos" value="lactosa"> Lácteos</label>
+            <label><input type="checkbox" name="alergenos" value="huevo"> Huevo</label>
+            <label><input type="checkbox" name="alergenos" value="frutos_secos"> Frutos secos</label>
+            <label><input type="checkbox" name="alergenos" value="pescado"> Pescado</label>
+            <label><input type="checkbox" name="alergenos" value="marisco"> Marisco</label>
+            <label><input type="checkbox" name="alergenos" value="soja"> Soja</label>
+          </div>
+          <label>Alimentos que no te gustan (separados por comas)
+            <input type="text" name="noGustan" placeholder="ej.: berenjena, atún">
+          </label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Ayuno intermitente</legend>
+          <div class="rejilla">
+            <label>Protocolo
+              <select name="ayuno">
+                <option value="ninguno">Sin ayuno</option>
+                <option value="14:10">14:10</option>
+                <option value="16:8">16:8</option>
+                <option value="18:6">18:6</option>
+              </select>
+            </label>
+            <label>Hora de la primera comida<input type="time" name="primeraComida" value="13:00"></label>
+          </div>
+        </fieldset>
+
+        <button type="submit" class="primario">Calcular mis objetivos</button>
+        <div id="errores" role="alert" class="errores"></div>
+      </form>
+
+      <section id="resultado" aria-live="polite" hidden></section>
+    </section>
+
+    <section id="panel-menu" role="tabpanel" aria-labelledby="tab-menu" hidden>
+      <p>El generador de menús llegará en la Fase 2.</p>
+    </section>
+    <section id="panel-compra" role="tabpanel" aria-labelledby="tab-compra" hidden>
+      <p>La lista de la compra llegará en la Fase 3.</p>
+    </section>
+    <section id="panel-recetas" role="tabpanel" aria-labelledby="tab-recetas" hidden>
+      <p>El recetario llegará en la Fase 2.</p>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <p>⚠️ MenúSemanal es una herramienta orientativa y <strong>no sustituye el consejo de un dietista-nutricionista</strong>.</p>
+  </footer>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
