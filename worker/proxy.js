@@ -3,7 +3,7 @@
  * No lleva claves. Cambia ORIGEN_PERMITIDO por tu dominio de GitHub Pages.
  * Despliegue: wrangler deploy → copia la URL del worker en data/config.json (proxyUrl).
  */
-const ORIGEN_PERMITIDO = 'https://TU_USUARIO.github.io';
+const ORIGEN_PERMITIDO = 'https://manusteamvb04-max.github.io';
 const MAX_BYTES = 2_000_000;
 
 export default {
