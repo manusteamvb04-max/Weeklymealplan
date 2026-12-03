@@ -1,8 +1,13 @@
 {
   "name": "menu-semanal",
-  "version": "0.1.0",
+  "version": "1.0.0",
+  "description": "Planificador de menús semanales y lista de la compra, 100 % estático para GitHub Pages.",
   "private": true,
   "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "test": "node --test tests/",
     "start": "npx serve ."
