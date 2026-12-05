@@ -40,7 +40,7 @@ jobs:
           cp -r index.html src data _site/
           if [ -d assets ]; then cp -r assets _site/; fi
           touch _site/.nojekyll
-      - uses: actions/upload-pages-artifact@v4
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
 
